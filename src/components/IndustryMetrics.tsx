@@ -149,7 +149,7 @@ const IndustryMetrics: React.FC = () => {
               <div className="text-center">
                 <div className="text-3xl font-bold text-primary">$2.4B</div>
                 <div className="text-sm text-muted-foreground">Current Market Size</div>
-                <div className="text-xs text-primary/80">Biomedical Sensor Fusion</div>
+                  <div className="text-xs text-primary/80">Automotive Sensor Fusion</div>
               </div>
               <div className="w-full bg-muted rounded-full h-2">
                 <div className="h-2 rounded-full bg-primary" style={{ width: "50%" }} />

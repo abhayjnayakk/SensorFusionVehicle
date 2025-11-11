@@ -86,15 +86,15 @@ const AutomotiveMVP: React.FC = () => {
     >
       <div className="container mx-auto px-6">
         {/* Section Header */}
-        <motion.div 
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 30 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          <Badge variant="outline" className="mb-4 px-4 py-2 text-sm font-medium border-primary/30 text-primary">
-            Proof of Concept
-          </Badge>
+          <motion.div 
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 30 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            <Badge variant="outline" className="mb-4 px-4 py-2 text-sm font-medium border-primary/30 text-primary">
+              Step 4 · Multi-Modal Automotive Sensor Fusion
+            </Badge>
           <h2 className="text-4xl lg:text-5xl font-bold text-foreground mb-6">
             Multi-Modal{' '}
             <span className="bg-gradient-to-r from-primary to-blue-400 bg-clip-text text-transparent">

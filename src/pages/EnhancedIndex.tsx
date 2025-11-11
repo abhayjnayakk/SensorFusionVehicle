@@ -28,11 +28,11 @@ const EnhancedIndex = () => {
       {/* Main Content */}
       <main className="container mx-auto px-6 py-8 space-y-8">
         {/* System Overview - Enhanced with Animated Cards */}
-        <section className="space-y-4">
-          <div>
-            <h2 className="text-xl font-bold text-foreground">System Overview</h2>
-            <p className="text-sm text-muted-foreground">Real-time biomedical signal processing metrics</p>
-          </div>
+          <section className="space-y-4">
+            <div>
+              <h2 className="text-xl font-bold text-foreground">System Overview</h2>
+              <p className="text-sm text-muted-foreground">Real-time automotive sensor processing metrics</p>
+            </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <AnimatedMetricCard
               icon={Database}
@@ -77,11 +77,11 @@ const EnhancedIndex = () => {
         </section>
 
         {/* Real-time Sensor Data - Enhanced Chart */}
-        <section className="space-y-4">
-          <div>
-            <h2 className="text-xl font-bold text-foreground">Real-time Sensor Data</h2>
-            <p className="text-sm text-muted-foreground">Live biomedical signal monitoring</p>
-          </div>
+          <section className="space-y-4">
+            <div>
+              <h2 className="text-xl font-bold text-foreground">Real-time Sensor Data</h2>
+              <p className="text-sm text-muted-foreground">Live autonomous vehicle sensor monitoring</p>
+            </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <EnhancedSensorChart 
               data={sensorData} 

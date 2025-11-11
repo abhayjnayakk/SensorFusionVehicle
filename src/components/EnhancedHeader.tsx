@@ -59,22 +59,22 @@ const EnhancedHeader: React.FC<EnhancedHeaderProps> = ({
               <Activity className="h-5 w-5 text-primary" />
             </motion.div>
             <div>
-              <motion.h1 
-                className="text-xl font-bold text-foreground glow-text"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.4, duration: 0.8 }}
-              >
-                Biomedical Sensor Fusion Research
-              </motion.h1>
-              <motion.p 
-                className="text-xs text-muted-foreground"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6, duration: 0.6 }}
-              >
-                Ongoing Research Project | Multi-modal Signal Processing
-              </motion.p>
+                <motion.h1 
+                  className="text-xl font-bold text-foreground glow-text"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.4, duration: 0.8 }}
+                >
+                  Automotive Sensor Fusion Research
+                </motion.h1>
+                <motion.p 
+                  className="text-xs text-muted-foreground"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.6, duration: 0.6 }}
+                >
+                  Ongoing Research Project | Multi-modal Perception & Safety
+                </motion.p>
             </div>
           </motion.div>
 

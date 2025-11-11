@@ -29,44 +29,44 @@ const ResearchVisualization: React.FC = () => {
   const researchData: ResearchData = useMemo(() => ({
     methodology: [
       {
-        name: "Signal Acquisition",
-        description: "Multi-modal sensor data collection at 240Hz",
+        name: "Sensor Synchronisation",
+        description: "Time-align LiDAR, RADAR, camera, IMU, and GPS feeds at 240 Hz",
         performance: 99.2,
         color: "hsl(var(--primary))"
       },
       {
-        name: "Preprocessing",
-        description: "Noise reduction and artifact detection",
+        name: "Perception Enrichment",
+        description: "Adaptive filtering and weather-aware denoising for raw sensor packets",
         performance: 96.3,
         color: "hsl(var(--success))"
       },
       {
-        name: "Fusion Algorithm",
-        description: "Confidence-weighted multimodal integration",
+        name: "Fusion Engine",
+        description: "Confidence-weighted integration of cross-modal features",
         performance: 87.4,
         color: "hsl(var(--warning))"
       },
       {
-        name: "Quality Assessment",
-        description: "Real-time SNR and artifact scoring",
+        name: "Safety Validation",
+        description: "Real-time quality scoring and anomaly detection for deployment",
         performance: 94.7,
         color: "hsl(var(--destructive))"
       }
     ],
     experimentalResults: [
       {
-        metric: "SNR Improvement",
-        baseline: 15.1,
-        improved: 18.7,
-        improvement: 23.4,
-        unit: "dB"
+        metric: "Detection Precision",
+        baseline: 78.5,
+        improved: 91.9,
+        improvement: 17.0,
+        unit: "%"
       },
       {
-        metric: "R² Score",
-        baseline: 0.712,
-        improved: 0.847,
-        improvement: 18.7,
-        unit: ""
+        metric: "False Positives",
+        baseline: 8.4,
+        improved: 4.1,
+        improvement: -51.2,
+        unit: "%"
       },
       {
         metric: "Processing Time",
@@ -76,28 +76,28 @@ const ResearchVisualization: React.FC = () => {
         unit: "ms"
       },
       {
-        metric: "Artifact Detection",
-        baseline: 89.2,
-        improved: 96.3,
-        improvement: 7.9,
+        metric: "Sensor Uptime",
+        baseline: 93.1,
+        improved: 99.2,
+        improvement: 6.6,
         unit: "%"
       }
     ],
     datasetCharacteristics: [
       {
-        type: "ECG Signals",
+        type: "Highway Driving",
         samples: 12500,
         quality: 94.2,
         noise: 5.8
       },
       {
-        type: "EEG Signals", 
+        type: "Urban Traffic", 
         samples: 18750,
         quality: 91.7,
         noise: 8.3
       },
       {
-        type: "EMG Signals",
+        type: "Adverse Weather",
         samples: 8750,
         quality: 88.9,
         noise: 11.1

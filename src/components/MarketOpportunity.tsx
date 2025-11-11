@@ -160,32 +160,85 @@ const MarketOpportunity: React.FC = () => {
     >
       <div className="container mx-auto px-6">
         {/* Section Header */}
-        <motion.div 
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 30 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          <Badge variant="outline" className="mb-4 px-4 py-2 text-sm font-medium border-primary/30 text-primary">
-            Market Opportunity
-          </Badge>
-          <h2 className="text-4xl lg:text-5xl font-bold text-foreground mb-6">
-            Automotive Sensor Fusion Market Leadership:{' '}
-            <span className="bg-gradient-to-r from-primary to-blue-400 bg-clip-text text-transparent">
-              42.4% CAGR Growth Opportunity
-            </span>
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            The automotive sensor fusion market growing from $0.3B (2023) to $3.3B by 2030, driven by ADAS adoption, 
-            autonomous vehicle development, and Software-Defined Vehicle (SDV) transformation.
-          </p>
-        </motion.div>
+          <motion.div 
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 30 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            <Badge variant="outline" className="mb-4 px-4 py-2 text-sm font-medium border-primary/30 text-primary">
+              Step 5 · Technology Roadmap
+            </Badge>
+            <h2 className="text-4xl lg:text-5xl font-bold text-foreground mb-6">
+              Technology Roadmap for Autonomous Sensor Fusion
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+              A staged rollout that scales from today’s ADAS deployments to fully autonomous, software-defined vehicles while capturing the
+              fastest growing segment in automotive electronics.
+            </p>
+          </motion.div>
+
+          {/* Technology Roadmap */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 30 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="mb-16"
+          >
+            <Card className="bg-gradient-to-r from-blue-500/5 to-purple-500/5 border-blue-500/20">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-3 text-2xl font-bold text-foreground">
+                  <Calendar className="h-6 w-6 text-blue-400" />
+                  Roadmap Milestones
+                </CardTitle>
+                <p className="text-muted-foreground">
+                  Strategic expansion from ADAS sensor fusion to full autonomous vehicle platforms
+                </p>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-6">
+                  {technologyRoadmap.map((phase, index) => (
+                    <motion.div
+                      key={phase.phase}
+                      initial={{ opacity: 0, x: -50 }}
+                      animate={{ opacity: isVisible ? 1 : 0, x: isVisible ? 0 : -50 }}
+                      transition={{ duration: 0.6, delay: 0.4 + index * 0.1 }}
+                      className="flex items-start gap-6 p-6 bg-background/50 rounded-lg border border-border/50"
+                    >
+                      <div className={`w-12 h-12 ${phase.color.replace('text-', 'bg-').replace('-400', '-500/10')} rounded-full flex items-center justify-center flex-shrink-0`}>
+                        <phase.icon className={`h-6 w-6 ${phase.color}`} />
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-4 mb-2">
+                          <h3 className="text-xl font-semibold text-foreground">{phase.phase}</h3>
+                          <Badge variant="outline" className="text-xs">
+                            {phase.timeline}
+                          </Badge>
+                          <Badge className={`text-xs ${phase.color.replace('text-', 'bg-').replace('-400', '-500')} text-white`}>
+                            {phase.status}
+                          </Badge>
+                        </div>
+                        <p className="text-muted-foreground mb-4">{phase.description}</p>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+                          {phase.features.map((feature) => (
+                            <div key={feature} className="text-sm text-muted-foreground">
+                              • {feature}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
 
         {/* Market Size Overview */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 30 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
           className="mb-16"
         >
           <Card className="bg-gradient-to-r from-primary/5 to-blue-500/5 border-primary/20">
@@ -194,9 +247,9 @@ const MarketOpportunity: React.FC = () => {
                 <DollarSign className="h-6 w-6 text-primary" />
                 Total Addressable Market
               </CardTitle>
-              <p className="text-muted-foreground">
-                Healthcare technology convergence creates massive market opportunity
-              </p>
+                <p className="text-muted-foreground">
+                  Autonomous mobility investments drive sustained demand for perception and fusion platforms
+                </p>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -289,62 +342,6 @@ const MarketOpportunity: React.FC = () => {
                       ))}
                     </div>
                     <div className="text-xs text-muted-foreground">{app.market}</div>
-                  </motion.div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </motion.div>
-
-        {/* Technology Roadmap */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 30 }}
-          transition={{ duration: 0.6, delay: 0.7 }}
-          className="mb-16"
-        >
-          <Card className="bg-gradient-to-r from-blue-500/5 to-purple-500/5 border-blue-500/20">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-3 text-2xl font-bold text-foreground">
-                <Calendar className="h-6 w-6 text-blue-400" />
-                Technology Roadmap
-              </CardTitle>
-              <p className="text-muted-foreground">
-                Strategic expansion from ADAS sensor fusion to full autonomous vehicle platform
-              </p>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-6">
-                {technologyRoadmap.map((phase, index) => (
-                  <motion.div
-                    key={phase.phase}
-                    initial={{ opacity: 0, x: -50 }}
-                    animate={{ opacity: isVisible ? 1 : 0, x: isVisible ? 0 : -50 }}
-                    transition={{ duration: 0.6, delay: 0.8 + index * 0.1 }}
-                    className="flex items-start gap-6 p-6 bg-background/50 rounded-lg border border-border/50"
-                  >
-                    <div className={`w-12 h-12 ${phase.color.replace('text-', 'bg-').replace('-400', '-500/10')} rounded-full flex items-center justify-center flex-shrink-0`}>
-                      <phase.icon className={`h-6 w-6 ${phase.color}`} />
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-center gap-4 mb-2">
-                        <h3 className="text-xl font-semibold text-foreground">{phase.phase}</h3>
-                        <Badge variant="outline" className="text-xs">
-                          {phase.timeline}
-                        </Badge>
-                        <Badge className={`text-xs ${phase.color.replace('text-', 'bg-').replace('-400', '-500')} text-white`}>
-                          {phase.status}
-                        </Badge>
-                      </div>
-                      <p className="text-muted-foreground mb-4">{phase.description}</p>
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
-                        {phase.features.map((feature, featureIndex) => (
-                          <div key={feature} className="text-sm text-muted-foreground">
-                            • {feature}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
                   </motion.div>
                 ))}
               </div>
