@@ -35,38 +35,47 @@ const Professional3DVisualization: React.FC = () => {
   const [muted, setMuted] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
 
-  // Professional signal data with realistic biomedical characteristics
+  // Professional sensor data aligned with automotive perception stack
   const signalData = useMemo(() => ({
-    ecg: {
-      frequency: 1.5, // Hz (90 BPM)
-      amplitude: 0.8,
+    lidar: {
+      frequency: 10,
+      amplitude: 1.0,
       phase: 0,
       color: '#3b82f6',
       position: { x: -2, y: 0, z: 0 },
       quality: 94.2,
       icon: Activity
     },
-    eeg: {
-      frequency: 10, // Hz (Alpha waves)
-      amplitude: 0.4,
+    radar: {
+      frequency: 20,
+      amplitude: 0.7,
       phase: Math.PI / 4,
       color: '#10b981',
       position: { x: 2, y: 0, z: 0 },
       quality: 91.7,
       icon: Brain
     },
-    emg: {
-      frequency: 50, // Hz (Muscle activity)
-      amplitude: 0.15,
+    camera: {
+      frequency: 30,
+      amplitude: 0.55,
       phase: Math.PI / 2,
       color: '#f59e0b',
       position: { x: 0, y: 2, z: 0 },
-      quality: 88.9,
+      quality: 89.5,
       icon: Zap
     },
+    imu: {
+      frequency: 240,
+      amplitude: 0.45,
+      phase: Math.PI / 3,
+      color: '#22d3ee',
+      position: { x: 0, y: -2, z: 0 },
+      quality: 92.3,
+      icon: Gauge
+    },
     fused: {
-      frequency: 5, // Hz (Combined)
-      amplitude: 0.9,
+      frequency: 240,
+      amplitude: 1.1,
       phase: 0,
       color: '#8b5cf6',
       position: { x: 0, y: 0, z: 2 },
@@ -315,10 +324,10 @@ const Professional3DVisualization: React.FC = () => {
       <Card className="industrial-card border-primary/20 bg-gradient-to-br from-primary/5 to-glow-secondary/5">
         <CardHeader>
           <div className="flex items-center justify-between">
-            <CardTitle className="flex items-center gap-2">
-              <Brain className="h-6 w-6 text-primary" />
-              Professional 3D Signal Fusion Visualization
-            </CardTitle>
+              <CardTitle className="flex items-center gap-2">
+                <Brain className="h-6 w-6 text-primary" />
+                Professional 3D Sensor Fusion Visualization
+              </CardTitle>
             <div className="flex items-center gap-2">
               <Button
                 variant="outline"
@@ -541,21 +550,21 @@ const Professional3DVisualization: React.FC = () => {
             {/* Data Flow Animation */}
             <div className="relative h-full flex items-center">
               {/* Input Signals */}
-              <div className="flex flex-col space-y-4">
-                <div className="text-sm font-semibold text-muted-foreground mb-3">Input Signals</div>
-                {['ECG', 'EEG', 'EMG'].map((signal, i) => (
+                <div className="flex flex-col space-y-4">
+                  <div className="text-sm font-semibold text-muted-foreground mb-3">Input Sensors</div>
+                  {['LiDAR', 'RADAR', 'Camera', 'IMU'].map((signal, i) => (
                   <div key={signal} className="flex items-center space-x-3 group">
                     <div 
                       className="w-4 h-4 rounded-full group-hover:scale-125 transition-transform duration-300"
                       style={{
-                        backgroundColor: ['#3b82f6', '#10b981', '#f59e0b'][i],
+                          backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#22d3ee'][i],
                         animation: isPlaying ? 'signalPulse 2s infinite ease-in-out' : 'none',
                         animationDelay: `${i * 0.5}s`
                       }}
                     />
                     <span className="text-sm font-medium text-foreground">{signal}</span>
                     <Badge variant="outline" className="text-xs">
-                      {[94.2, 91.7, 88.9][i]}%
+                        {[94.2, 91.7, 89.5, 92.3][i]}%
                     </Badge>
                   </div>
                 ))}

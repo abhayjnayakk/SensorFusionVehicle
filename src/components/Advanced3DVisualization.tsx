@@ -30,41 +30,49 @@ const Advanced3DVisualization: React.FC = () => {
   const [animationSpeed, setAnimationSpeed] = useState(1);
   const [viewMode, setViewMode] = useState<'3d' | '2d'>('3d');
 
-  // 3D Signal data with realistic biomedical characteristics
-  const signalData = useMemo(() => ({
-    ecg: {
-      frequency: 1.5, // Hz (90 BPM)
-      amplitude: 0.8,
-      phase: 0,
-      color: '#3b82f6',
-      position: { x: -2, y: 0, z: 0 },
-      quality: 94.2
-    },
-    eeg: {
-      frequency: 10, // Hz (Alpha waves)
-      amplitude: 0.4,
-      phase: Math.PI / 4,
-      color: '#10b981',
-      position: { x: 2, y: 0, z: 0 },
-      quality: 91.7
-    },
-    emg: {
-      frequency: 50, // Hz (Muscle activity)
-      amplitude: 0.15,
-      phase: Math.PI / 2,
-      color: '#f59e0b',
-      position: { x: 0, y: 2, z: 0 },
-      quality: 88.9
-    },
-    fused: {
-      frequency: 5, // Hz (Combined)
-      amplitude: 0.9,
-      phase: 0,
-      color: '#8b5cf6',
-      position: { x: 0, y: 0, z: 2 },
-      quality: 96.8
-    }
-  }), []);
+  // 3D sensor data aligned to automotive perception stack
+    const signalData = useMemo(() => ({
+      lidar: {
+        frequency: 10, // Hz scan rate
+        amplitude: 1.0,
+        phase: 0,
+        color: '#3b82f6',
+        position: { x: -2, y: 0, z: 0 },
+        quality: 94.2
+      },
+      radar: {
+        frequency: 20, // Hz update rate
+        amplitude: 0.7,
+        phase: Math.PI / 4,
+        color: '#10b981',
+        position: { x: 2, y: 0, z: 0 },
+        quality: 91.7
+      },
+      camera: {
+        frequency: 30, // FPS
+        amplitude: 0.55,
+        phase: Math.PI / 2,
+        color: '#f59e0b',
+        position: { x: 0, y: 2, z: 0 },
+        quality: 89.5
+      },
+      imu: {
+        frequency: 240, // Hz inertial
+        amplitude: 0.45,
+        phase: Math.PI / 3,
+        color: '#22d3ee',
+        position: { x: 0, y: -2, z: 0 },
+        quality: 92.3
+      },
+      fused: {
+        frequency: 240,
+        amplitude: 1.1,
+        phase: 0,
+        color: '#8b5cf6',
+        position: { x: 0, y: 0, z: 2 },
+        quality: 96.8
+      }
+    }), []);
 
   // Performance metrics for real-time display
   const performanceMetrics = useMemo(() => ({
@@ -362,23 +370,23 @@ const Advanced3DVisualization: React.FC = () => {
           <div className="relative h-48 bg-gradient-to-br from-primary/10 to-glow-secondary/10 rounded-lg overflow-hidden p-4">
             {/* Data Flow Animation */}
             <div className="relative h-full flex items-center">
-              {/* Input Signals */}
-              <div className="flex flex-col space-y-2">
-                <div className="text-xs text-muted-foreground mb-2">Input Signals</div>
-                {['ECG', 'EEG', 'EMG'].map((signal, i) => (
-                  <div key={signal} className="flex items-center space-x-2">
-                    <div 
-                      className="w-3 h-3 rounded-full"
-                      style={{
-                        backgroundColor: ['#3b82f6', '#10b981', '#f59e0b'][i],
-                        animation: isPlaying ? 'pulse3d 2s infinite ease-in-out' : 'none',
-                        animationDelay: `${i * 0.5}s`
-                      }}
-                    />
-                    <span className="text-xs text-foreground">{signal}</span>
-                  </div>
-                ))}
-              </div>
+                {/* Input Signals */}
+                <div className="flex flex-col space-y-2">
+                  <div className="text-xs text-muted-foreground mb-2">Input Sensors</div>
+                  {['LiDAR', 'RADAR', 'Camera', 'IMU'].map((signal, i) => (
+                    <div key={signal} className="flex items-center space-x-2">
+                      <div 
+                        className="w-3 h-3 rounded-full"
+                        style={{
+                          backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#22d3ee'][i],
+                          animation: isPlaying ? 'pulse3d 2s infinite ease-in-out' : 'none',
+                          animationDelay: `${i * 0.5}s`
+                        }}
+                      />
+                      <span className="text-xs text-foreground">{signal}</span>
+                    </div>
+                  ))}
+                </div>
 
               {/* Data Flow Path */}
               <div className="flex-1 mx-8 relative">

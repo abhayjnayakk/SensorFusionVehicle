@@ -25,84 +25,84 @@ interface SignalCharacteristics {
 
 const DatasetVisualization: React.FC = () => {
   // Dataset information
-  const datasets: DatasetInfo[] = useMemo(() => [
-    {
-      name: "PhysioNet ECG Database",
-      type: "Electrocardiogram",
-      samples: 12500,
-      duration: 10,
-      quality: 94.2,
-      noise: 5.8,
-      features: ["R-peak detection", "Heart rate variability", "Rhythm analysis"],
-      applications: ["Cardiac monitoring", "Arrhythmia detection", "Clinical trials"]
-    },
-    {
-      name: "EEG Motor Imagery Dataset",
-      type: "Electroencephalogram", 
-      samples: 18750,
-      duration: 15,
-      quality: 91.7,
-      noise: 8.3,
-      features: ["Alpha waves", "Beta waves", "Motor cortex activity"],
-      applications: ["Brain-computer interfaces", "Cognitive assessment", "Neural rehabilitation"]
-    },
-    {
-      name: "EMG Gesture Recognition",
-      type: "Electromyography",
-      samples: 8750,
-      duration: 5,
-      quality: 88.9,
-      noise: 11.1,
-      features: ["Muscle activation", "Gesture patterns", "Force estimation"],
-      applications: ["Prosthetic control", "Gesture recognition", "Sports analysis"]
-    },
-    {
-      name: "Multi-modal Fusion Dataset",
-      type: "Fused Signals",
-      samples: 40000,
-      duration: 30,
-      quality: 96.8,
-      noise: 3.2,
-      features: ["Cross-modal correlation", "Quality metrics", "Confidence scores"],
-      applications: ["Clinical diagnosis", "Research validation", "AI training"]
-    }
-  ], []);
+    const datasets: DatasetInfo[] = useMemo(() => [
+      {
+        name: "Highway Sensor Logbook",
+        type: "LiDAR + RADAR",
+        samples: 12500,
+        duration: 10,
+        quality: 94.2,
+        noise: 5.8,
+        features: ["Lane-level mapping", "Vehicle tracking", "Speed estimation"],
+        applications: ["Adaptive cruise control", "Highway pilot", "HD map maintenance"]
+      },
+      {
+        name: "Urban Core Dataset",
+        type: "Camera + Radar", 
+        samples: 18750,
+        duration: 15,
+        quality: 91.7,
+        noise: 8.3,
+        features: ["Traffic light detection", "Pedestrian intent", "Intersection modeling"],
+        applications: ["Urban autonomy", "Smart city analytics", "Intersection safety"]
+      },
+      {
+        name: "Adverse Weather Collection",
+        type: "Sensor Stress Test",
+        samples: 8750,
+        duration: 5,
+        quality: 88.9,
+        noise: 11.1,
+        features: ["Rain occlusion tagging", "Snow reflection patterns", "Fog attenuation"],
+        applications: ["All-weather perception", "Sensor calibration", "Edge-case mining"]
+      },
+      {
+        name: "Integrated Fusion Dataset",
+        type: "Fused Signals",
+        samples: 40000,
+        duration: 30,
+        quality: 96.8,
+        noise: 3.2,
+        features: ["Cross-modal correlation", "Quality metrics", "Confidence scores"],
+        applications: ["Autonomous stack validation", "Simulation replay", "AI training"]
+      }
+    ], []);
 
   // Signal characteristics
-  const signalCharacteristics: SignalCharacteristics[] = useMemo(() => [
-    {
-      type: "ECG",
-      frequency: "0.5-40 Hz",
-      amplitude: "0.1-5 mV",
-      artifacts: ["Baseline drift", "Muscle noise", "Power line interference"],
-      quality: 94.2,
-      color: "#3b82f6"
-    },
-    {
-      type: "EEG",
-      frequency: "1-100 Hz",
-      amplitude: "10-100 μV",
-      artifacts: ["Eye movements", "Muscle artifacts", "Electrode noise"],
-      quality: 91.7,
-      color: "#10b981"
-    },
-    {
-      type: "EMG",
-      frequency: "20-500 Hz",
-      amplitude: "0.1-10 mV",
-      artifacts: ["Motion artifacts", "Crosstalk", "Skin impedance"],
-      quality: 88.9,
-      color: "#f59e0b"
-    },
-    {
-      type: "Fused",
-      frequency: "0.5-500 Hz",
-      amplitude: "Normalized",
-      artifacts: ["Reduced artifacts", "Enhanced SNR", "Quality-weighted"],
-      quality: 96.8,
-      color: "#8b5cf6"
-    }
-  ], []);
+    const signalCharacteristics: SignalCharacteristics[] = useMemo(() => [
+      {
+        type: "LiDAR",
+        frequency: "10-20 Hz",
+        amplitude: "120m range",
+        artifacts: ["Rain occlusion", "Glass reflections", "Sun flares"],
+        quality: 94.2,
+        color: "#3b82f6"
+      },
+      {
+        type: "RADAR",
+        frequency: "77 GHz FMCW",
+        amplitude: "±250 km/h velocity",
+        artifacts: ["Multipath", "Metallic clutter", "Side-lobe ghosts"],
+        quality: 91.7,
+        color: "#10b981"
+      },
+      {
+        type: "Camera",
+        frequency: "30-60 FPS",
+        amplitude: "12-bit HDR",
+        artifacts: ["Low-light noise", "Motion blur", "Lens flare"],
+        quality: 88.9,
+        color: "#f59e0b"
+      },
+      {
+        type: "Fused",
+        frequency: "240 Hz",
+        amplitude: "Normalized",
+        artifacts: ["Weighted artefact suppression", "Occupancy smoothing", "Confidence blending"],
+        quality: 96.8,
+        color: "#8b5cf6"
+      }
+    ], []);
 
   // Data quality metrics
   const qualityMetrics = useMemo(() => [

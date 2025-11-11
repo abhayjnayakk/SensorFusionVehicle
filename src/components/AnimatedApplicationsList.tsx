@@ -29,44 +29,44 @@ const AnimatedApplicationsList: React.FC<AnimatedApplicationsListProps> = ({
   const [selectedApp, setSelectedApp] = useState<string | null>(null);
   const [hoveredApp, setHoveredApp] = useState<string | null>(null);
 
-  const defaultApplications: Application[] = [
-    {
-      id: 'clinical-monitoring',
-      title: 'Clinical Monitoring',
-      description: 'Real-time patient monitoring with multi-modal sensor fusion for enhanced diagnostic accuracy.',
-      icon: Brain,
-      color: 'text-primary',
-      status: 'active',
-      metrics: [
-        { label: 'Accuracy', value: '94.2%' },
-        { label: 'Latency', value: '4.3ms' }
-      ]
-    },
-    {
-      id: 'quality-assessment',
-      title: 'Quality Assessment',
-      description: 'Automated signal quality assessment with confidence-weighted fusion algorithms.',
-      icon: Eye,
-      color: 'text-success',
-      status: 'active',
-      metrics: [
-        { label: 'SNR Range', value: '15-35 dB' },
-        { label: 'Artifact Detection', value: '89.1%' }
-      ]
-    },
-    {
-      id: 'research-platform',
-      title: 'Research Platform',
-      description: 'Open research platform for biomedical signal processing and fusion algorithm development.',
-      icon: Layers,
-      color: 'text-warning',
-      status: 'development',
-      metrics: [
-        { label: 'Active Users', value: '127' },
-        { label: 'Publications', value: '12' }
-      ]
-    }
-  ];
+    const defaultApplications: Application[] = [
+      {
+        id: 'fleet-operations',
+        title: 'Autonomous Fleet Operations',
+        description: 'Real-time monitoring for robo-taxi and logistics fleets leveraging fused perception confidence.',
+        icon: Brain,
+        color: 'text-primary',
+        status: 'active',
+        metrics: [
+          { label: 'Detection', value: '94.2%' },
+          { label: 'Latency', value: '4.3ms' }
+        ]
+      },
+      {
+        id: 'sensor-health',
+        title: 'Sensor Health Analytics',
+        description: 'Continuous quality scoring across LiDAR, RADAR, camera, IMU, and GPS to trigger proactive maintenance.',
+        icon: Eye,
+        color: 'text-success',
+        status: 'active',
+        metrics: [
+          { label: 'SNR Range', value: '15-35 dB' },
+          { label: 'Alert Coverage', value: '89.1%' }
+        ]
+      },
+      {
+        id: 'sdv-platform',
+        title: 'SDV Platform Integration',
+        description: 'Software-defined vehicle stack with configurable fusion pipelines for OEM partners.',
+        icon: Layers,
+        color: 'text-warning',
+        status: 'development',
+        metrics: [
+          { label: 'OEM Pilots', value: '3' },
+          { label: 'Roadmaps', value: '12' }
+        ]
+      }
+    ];
 
   const apps = applications.length > 0 ? applications : defaultApplications;
 
@@ -105,7 +105,7 @@ const AnimatedApplicationsList: React.FC<AnimatedApplicationsListProps> = ({
         className="text-center mb-8"
       >
         <h2 className="text-2xl font-bold text-foreground mb-2">Key Applications</h2>
-        <p className="text-muted-foreground">Biomedical signal fusion use cases</p>
+        <p className="text-muted-foreground">Automotive sensor fusion use cases</p>
       </motion.div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

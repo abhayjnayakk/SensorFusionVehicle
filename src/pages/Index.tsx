@@ -1,117 +1,149 @@
-import { Activity, Database, Layers, Eye, Brain, Shield, TrendingUp, Users, Zap, Radio, Server, Cpu, Gauge } from "lucide-react";
-import { MetricCard } from "@/components/MetricCard";
+import { Activity, Camera, Gauge, Radar, Satellite } from "lucide-react";
+import { useState } from "react";
 import { useSensorSimulation } from "@/hooks/useSensorSimulation";
 import { SensorChart } from "@/components/SensorChart";
 import { SensorMetrics } from "@/components/SensorMetrics";
-import ResearchVisualization from "@/components/ResearchVisualization";
-import AdvancedCharts from "@/components/AdvancedCharts";
-import DatasetVisualization from "@/components/DatasetVisualization";
-import ResearchValidationBento from "@/components/ResearchValidationBento";
 import HeroSection from "@/components/HeroSection";
-import ProblemSpace from "@/components/ProblemSpace";
 import SolutionFramework from "@/components/SolutionFramework";
 import AutomotiveMVP from "@/components/AutomotiveMVP";
-import AutomotiveMarketContext from "@/components/AutomotiveMarketContext";
 import MarketOpportunity from "@/components/MarketOpportunity";
+import { Button } from "@/components/ui/button";
 
 const Index = () => {
   const { buffer: sensorData, metrics: qualityMetrics } = useSensorSimulation();
+  const [sensorVisibility, setSensorVisibility] = useState({
+    Camera: true,
+    IMU: true,
+    GPS: true,
+  });
+
+  const toggleSensor = (key: "Camera" | "IMU" | "GPS") =>
+    setSensorVisibility((prev) => ({ ...prev, [key]: !prev[key] }));
+
+  const visibleSignals = {
+    LiDAR: true,
+    RADAR: true,
+    Camera: sensorVisibility.Camera,
+    IMU: sensorVisibility.IMU,
+    GPS: sensorVisibility.GPS,
+    Fused: true,
+  };
 
   return (
     <div className="min-h-screen bg-background relative overflow-x-hidden">
-      {/* Hero Section */}
       <HeroSection />
 
-      {/* Problem Space */}
-      <ProblemSpace />
-
-      {/* Solution Framework */}
-      <SolutionFramework />
-
-      {/* Automotive MVP Section */}
-      <AutomotiveMVP />
-
-      {/* Automotive Market Context */}
-      <AutomotiveMarketContext />
-
-      {/* Live Demo Section */}
-      <section className="py-20 bg-gradient-to-b from-background to-muted/20">
+      <section className="py-24 bg-gradient-to-b from-background via-background to-muted/20">
         <div className="container mx-auto px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl lg:text-5xl font-bold text-foreground mb-6">
-              Live{' '}
-              <span className="bg-gradient-to-r from-primary to-blue-400 bg-clip-text text-transparent">
-                Automotive Sensor Fusion Demo
-              </span>
-            </h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Real-time multi-modal sensor fusion for autonomous vehicles with validated performance metrics
-            </p>
-          </div>
-
-          {/* System Overview - Compact */}
-          <div className="mb-12">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <MetricCard
-                icon={Database}
-                title="Sensor Streams"
-                value="5"
-                unit=""
-                status="success"
-                description="LiDAR, RADAR, Camera, IMU, GPS"
-              />
-              <MetricCard
-                icon={Zap}
-                title="Processing"
-                value="100"
-                unit="Hz"
-                status="success"
-                description="Sampling rate"
-              />
-              <MetricCard
-                icon={Shield}
-                title="Uptime"
-                value="99.9"
-                unit="%"
-                status="success"
-                description="System reliability"
-              />
-              <MetricCard
-                icon={Gauge}
-                title="Latency"
-                value="10"
-                unit="ms"
-                status="success"
-                description="Perception stack delay"
-              />
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 mb-12">
+            <div className="space-y-4 lg:max-w-2xl">
+              <p className="text-sm font-semibold uppercase tracking-widest text-primary/80">
+                Step 2 · Live Demo
+              </p>
+              <h2 className="text-4xl lg:text-6xl font-bold text-foreground leading-tight">
+                Live Automotive Sensor Fusion Demo
+              </h2>
+              <p className="text-lg lg:text-xl text-muted-foreground">
+                Monitor the perception stack as LiDAR, RADAR, camera, IMU, and GPS streams fuse into a single confidence-weighted
+                signal for autonomous vehicles.
+              </p>
+              <div className="flex flex-wrap items-center gap-4 pt-4">
+                <Button
+                  variant={sensorVisibility.Camera ? "default" : "outline"}
+                  onClick={() => toggleSensor("Camera")}
+                  aria-pressed={sensorVisibility.Camera}
+                  className="flex items-center gap-2"
+                >
+                  <Camera className="h-4 w-4" />
+                  Camera
+                </Button>
+                <Button
+                  variant={sensorVisibility.IMU ? "default" : "outline"}
+                  onClick={() => toggleSensor("IMU")}
+                  aria-pressed={sensorVisibility.IMU}
+                  className="flex items-center gap-2"
+                >
+                  <Radar className="h-4 w-4" />
+                  IMU
+                </Button>
+                <Button
+                  variant={sensorVisibility.GPS ? "default" : "outline"}
+                  onClick={() => toggleSensor("GPS")}
+                  aria-pressed={sensorVisibility.GPS}
+                  className="flex items-center gap-2"
+                >
+                  <Satellite className="h-4 w-4" />
+                  GPS
+                </Button>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-4 lg:max-w-sm">
+              <div className="industrial-card flex flex-col gap-2">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Activity className="h-4 w-4 text-primary" />
+                  Sensor Streams
+                </div>
+                <p className="text-3xl font-bold text-foreground">5</p>
+                <span className="text-xs text-muted-foreground">LiDAR · RADAR · Camera · IMU · GPS</span>
+              </div>
+              <div className="industrial-card flex flex-col gap-2">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Gauge className="h-4 w-4 text-primary" />
+                  Latency
+                </div>
+                <p className="text-3xl font-bold text-foreground">10 ms</p>
+                <span className="text-xs text-muted-foreground">Perception stack response</span>
+              </div>
+              <div className="industrial-card flex flex-col gap-2">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Radar className="h-4 w-4 text-primary" />
+                  Update Rate
+                </div>
+                <p className="text-3xl font-bold text-foreground">100 Hz</p>
+                <span className="text-xs text-muted-foreground">Streaming refresh</span>
+              </div>
+              <div className="industrial-card flex flex-col gap-2">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Gauge className="h-4 w-4 text-primary" />
+                  Uptime
+                </div>
+                <p className="text-3xl font-bold text-foreground">99.9%</p>
+                <span className="text-xs text-muted-foreground">Operational reliability</span>
+              </div>
             </div>
           </div>
 
-          {/* Real-time Sensor Data */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
-            <SensorChart data={sensorData} />
-            <SensorMetrics 
-              snrDb={qualityMetrics?.signalToNoiseRatioDb}
-              artifactScore={qualityMetrics?.artifactScore}
-              driftScore={qualityMetrics?.driftScore}
-              fusionConfidence={qualityMetrics?.fusionConfidence}
-            />
-          </div>
-
-          {/* Research Visualizations */}
-          <div className="space-y-8">
-            <ResearchVisualization />
-            <AdvancedCharts />
-            <DatasetVisualization />
-            <ResearchValidationBento />
+          <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-8">
+            <SensorChart data={sensorData} visibleSignals={visibleSignals} />
+            <div className="space-y-4">
+              <SensorMetrics
+                snrDb={qualityMetrics?.signalToNoiseRatioDb}
+                artifactScore={qualityMetrics?.artifactScore}
+                driftScore={qualityMetrics?.driftScore}
+                fusionConfidence={qualityMetrics?.fusionConfidence}
+              />
+              <div className="industrial-card">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-semibold text-foreground">Sensor Visibility</p>
+                    <p className="text-xs text-muted-foreground">Toggle individual feeds to inspect fusion output</p>
+                  </div>
+                  <div className="flex gap-2 text-xs text-muted-foreground">
+                    <span>{sensorVisibility.Camera ? "Camera on" : "Camera muted"}</span>
+                    <span>{sensorVisibility.IMU ? "IMU on" : "IMU muted"}</span>
+                    <span>{sensorVisibility.GPS ? "GPS on" : "GPS muted"}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Market Opportunity */}
+      <SolutionFramework />
+      <AutomotiveMVP />
       <MarketOpportunity />
 
-      {/* Footer */}
       <footer className="bg-muted/20 border-t border-border/50 py-12">
         <div className="container mx-auto px-6">
           <div className="text-center">

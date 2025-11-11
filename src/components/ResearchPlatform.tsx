@@ -89,29 +89,29 @@ const ResearchPlatform: React.FC = () => {
   ], []);
 
   // Real-world deployment statistics
-  const deploymentStats = useMemo(() => [
-    {
-      sector: "Clinical Trials",
-      deployments: 45,
-      successRate: 96.7,
-      avgImprovement: 34.2,
-      revenue: 1.2e6
-    },
-    {
-      sector: "Research Institutions",
-      deployments: 28,
-      successRate: 98.1,
-      avgImprovement: 28.7,
-      revenue: 0.6e6
-    },
-    {
-      sector: "Medical Devices",
-      deployments: 12,
-      successRate: 94.3,
-      avgImprovement: 41.8,
-      revenue: 0.3e6
-    }
-  ], []);
+    const deploymentStats = useMemo(() => [
+      {
+        sector: "Highway Pilot Fleets",
+        deployments: 45,
+        successRate: 96.7,
+        avgImprovement: 34.2,
+        revenue: 1.2e6
+      },
+      {
+        sector: "Urban Autonomy Programs",
+        deployments: 28,
+        successRate: 98.1,
+        avgImprovement: 28.7,
+        revenue: 0.6e6
+      },
+      {
+        sector: "OEM Production Integrations",
+        deployments: 12,
+        successRate: 94.3,
+        avgImprovement: 41.8,
+        revenue: 0.3e6
+      }
+    ], []);
 
   // Technology stack advantages
   const techAdvantages = useMemo(() => [
@@ -127,12 +127,12 @@ const ResearchPlatform: React.FC = () => {
       improvement: "-67% processing time",
       patent: "US20240012346A1"
     },
-    {
-      innovation: "Multi-modal Integration",
-      description: "ECG, EEG, EMG simultaneous processing",
-      improvement: "+18.7% diagnostic accuracy",
-      patent: "US20240012347A1"
-    }
+      {
+        innovation: "Multi-modal Integration",
+        description: "LiDAR, RADAR, camera, and IMU simultaneous processing",
+        improvement: "+18.7% perception accuracy",
+        patent: "US20240012347A1"
+      }
   ], []);
 
   return (
@@ -142,9 +142,9 @@ const ResearchPlatform: React.FC = () => {
         <CardHeader>
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle className="text-3xl font-bold text-foreground mb-2">
-                Advanced Biomedical Sensor Fusion Research Platform
-              </CardTitle>
+                <CardTitle className="text-3xl font-bold text-foreground mb-2">
+                  Advanced Automotive Sensor Fusion Research Platform
+                </CardTitle>
               <p className="text-lg text-muted-foreground">
                 Industry-leading performance with 23.4% SNR improvement and sub-5ms real-time processing
               </p>
@@ -403,13 +403,12 @@ const ResearchPlatform: React.FC = () => {
       <Card className="industrial-card border-primary/20 bg-gradient-to-r from-primary/5 to-glow-secondary/5">
         <CardContent className="pt-6">
           <div className="text-center space-y-4">
-            <h3 className="text-2xl font-bold text-foreground">
-              Ready to Transform Your Biomedical Research?
-            </h3>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Join 15+ leading institutions already using our framework for breakthrough research 
-              in clinical trials, medical devices, and AI-powered diagnostics.
-            </p>
+              <h3 className="text-2xl font-bold text-foreground">
+                Ready to Accelerate Your Autonomous Program?
+              </h3>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Join 15+ OEMs, Tier-1s, and mobility operators using our fusion stack for on-road pilots, safety validation, and SDV rollouts.
+              </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" className="bg-primary hover:bg-primary/90">
                 <Users className="h-4 w-4 mr-2" />

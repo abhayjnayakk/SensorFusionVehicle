@@ -44,9 +44,9 @@ const TeamPortfolioEmbed: React.FC = () => {
               <CardTitle className="text-3xl font-bold text-foreground mb-2">
                 Team Utkarsh - CIM Team 32
               </CardTitle>
-              <p className="text-lg text-muted-foreground">
-                Leading biomedical sensor fusion research with industry-grade innovations
-              </p>
+                <p className="text-lg text-muted-foreground">
+                  Leading automotive sensor fusion research with industry-grade innovations
+                </p>
             </div>
             <div className="flex items-center gap-4">
               <Badge variant="default" className="text-sm px-4 py-2">
@@ -211,9 +211,9 @@ const TeamPortfolioEmbed: React.FC = () => {
                 <div className="w-2 h-2 rounded-full bg-warning" />
                 <h4 className="text-sm font-semibold text-foreground">Multi-modal Integration</h4>
               </div>
-              <p className="text-xs text-muted-foreground">
-                ECG, EEG, EMG simultaneous processing with 18.7% accuracy gain
-              </p>
+                <p className="text-xs text-muted-foreground">
+                  LiDAR, RADAR, camera, and IMU fusion delivering 18.7% perception accuracy gain
+                </p>
               <Badge variant="outline" className="text-xs">
                 45 Citations
               </Badge>
@@ -231,52 +231,52 @@ const TeamPortfolioEmbed: React.FC = () => {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="space-y-3">
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-primary" />
-                <h4 className="text-lg font-semibold text-foreground">Mayo Clinic</h4>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="space-y-3">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-primary" />
+                  <h4 className="text-lg font-semibold text-foreground">Waymo</h4>
+                </div>
+                <Badge variant="outline" className="text-xs">
+                  Robo-taxi Deployment
+                </Badge>
+                <div className="space-y-1">
+                  <div className="text-sm text-success">34.2% perception accuracy improvement</div>
+                  <div className="text-xs text-muted-foreground">$2.3M annual OPEX savings</div>
+                  <div className="text-xs text-muted-foreground">18 months collaboration</div>
+                </div>
               </div>
-              <Badge variant="outline" className="text-xs">
-                Clinical Research
-              </Badge>
-              <div className="space-y-1">
-                <div className="text-sm text-success">34.2% diagnostic accuracy improvement</div>
-                <div className="text-xs text-muted-foreground">$2.3M annual savings</div>
-                <div className="text-xs text-muted-foreground">18 months collaboration</div>
-              </div>
-            </div>
 
-            <div className="space-y-3">
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-success" />
-                <h4 className="text-lg font-semibold text-foreground">MIT Research Lab</h4>
+              <div className="space-y-3">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-success" />
+                  <h4 className="text-lg font-semibold text-foreground">Bosch ADAS Lab</h4>
+                </div>
+                <Badge variant="outline" className="text-xs">
+                  Tier-1 Engineering
+                </Badge>
+                <div className="space-y-1">
+                  <div className="text-sm text-success">28.7% sensor quality enhancement</div>
+                  <div className="text-xs text-muted-foreground">$1.8M development cost savings</div>
+                  <div className="text-xs text-muted-foreground">12 months collaboration</div>
+                </div>
               </div>
-              <Badge variant="outline" className="text-xs">
-                Academic Collaboration
-              </Badge>
-              <div className="space-y-1">
-                <div className="text-sm text-success">28.7% signal quality enhancement</div>
-                <div className="text-xs text-muted-foreground">$1.8M research cost savings</div>
-                <div className="text-xs text-muted-foreground">12 months collaboration</div>
-              </div>
-            </div>
 
-            <div className="space-y-3">
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-warning" />
-                <h4 className="text-lg font-semibold text-foreground">Medtronic</h4>
-              </div>
-              <Badge variant="outline" className="text-xs">
-                Medical Devices
-              </Badge>
-              <div className="space-y-1">
-                <div className="text-sm text-success">41.8% battery life improvement</div>
-                <div className="text-xs text-muted-foreground">$4.2M device cost reduction</div>
-                <div className="text-xs text-muted-foreground">24 months collaboration</div>
+              <div className="space-y-3">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-warning" />
+                  <h4 className="text-lg font-semibold text-foreground">Toyota SDV Program</h4>
+                </div>
+                <Badge variant="outline" className="text-xs">
+                  OEM Integration
+                </Badge>
+                <div className="space-y-1">
+                  <div className="text-sm text-success">41.8% software reuse across platforms</div>
+                  <div className="text-xs text-muted-foreground">$4.2M tooling cost reduction</div>
+                  <div className="text-xs text-muted-foreground">24 months collaboration</div>
+                </div>
               </div>
             </div>
-          </div>
         </CardContent>
       </Card>
 
@@ -287,10 +287,9 @@ const TeamPortfolioEmbed: React.FC = () => {
             <h3 className="text-2xl font-bold text-foreground">
               Ready to Collaborate with Industry Leaders?
             </h3>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Join 15+ leading institutions and 8 industry partners already leveraging our 
-              breakthrough sensor fusion technology for next-generation biomedical applications.
-            </p>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Join 15+ leading OEMs, Tier-1 suppliers, and mobility partners leveraging our sensor fusion platform for next-generation autonomous vehicles.
+              </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" className="bg-primary hover:bg-primary/90">
                 <Mail className="h-4 w-4 mr-2" />

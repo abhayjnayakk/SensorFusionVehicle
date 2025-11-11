@@ -161,7 +161,7 @@ const ProblemSpace: React.FC = () => {
           ))}
         </div>
 
-        {/* Disease-Specific Error Rates */}
+          {/* Sensor Failure Rates */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 30 }}

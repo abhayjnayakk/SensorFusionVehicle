@@ -4,6 +4,10 @@ import { Activity } from "lucide-react";
 
 type Point = { t: number; lidar: number; radar: number; camera: number; imu: number; gps: number; fused: number };
 
+type SignalKey = "LiDAR" | "RADAR" | "Camera" | "IMU" | "GPS" | "Fused";
+
+type SensorVisibility = Partial<Record<SignalKey, boolean>>;
+
 const CustomTooltip = React.memo(({ active, payload }: any) => {
   if (active && payload && payload.length) {
     return (
@@ -25,7 +29,7 @@ const CustomTooltip = React.memo(({ active, payload }: any) => {
   return null;
 });
 
-function SensorChartBase({ data }: { data?: Point[] }) {
+function SensorChartBase({ data, visibleSignals }: { data?: Point[]; visibleSignals?: SensorVisibility }) {
   // Fallback data if data is undefined
   const safeData = data || [];
   
@@ -53,6 +57,11 @@ function SensorChartBase({ data }: { data?: Point[] }) {
     }));
   }, [safeData]);
 
+  const isVisible = React.useCallback(
+    (key: SignalKey) => (visibleSignals?.[key] ?? true),
+    [visibleSignals],
+  );
+
   return (
     <div className="industrial-card scan-line space-y-3">
       {/* Header */}
@@ -65,9 +74,9 @@ function SensorChartBase({ data }: { data?: Point[] }) {
             <h3 className="text-sm font-semibold text-foreground">
               Live Sensor Streams
             </h3>
-            <p className="text-xs text-muted-foreground">
-              Real-time biosignal monitoring
-            </p>
+              <p className="text-xs text-muted-foreground">
+                Real-time automotive sensor monitoring
+              </p>
           </div>
         </div>
         
@@ -131,60 +140,72 @@ function SensorChartBase({ data }: { data?: Point[] }) {
               wrapperStyle={{ fontSize: '11px' }}
               iconType="line"
             />
-            <Line 
-              type="monotone" 
-              dataKey="LiDAR" 
-              stroke="#3b82f6" 
-              dot={false}
-              isAnimationActive={false}
-              strokeWidth={2}
-              fill="url(#lidarGradient)"
-            />
-            <Line 
-              type="monotone" 
-              dataKey="RADAR" 
-              stroke="#10b981" 
-              dot={false}
-              isAnimationActive={false}
-              strokeWidth={2}
-              fill="url(#radarGradient)"
-            />
-            <Line 
-              type="monotone" 
-              dataKey="Camera" 
-              stroke="#f59e0b" 
-              dot={false}
-              isAnimationActive={false}
-              strokeWidth={2}
-              fill="url(#cameraGradient)"
-            />
-            <Line 
-              type="monotone" 
-              dataKey="IMU" 
-              stroke="#a855f7" 
-              dot={false}
-              isAnimationActive={false}
-              strokeWidth={2}
-              fill="url(#imuGradient)"
-            />
-            <Line 
-              type="monotone" 
-              dataKey="GPS" 
-              stroke="#06b6d4" 
-              dot={false}
-              isAnimationActive={false}
-              strokeWidth={2}
-              fill="url(#gpsGradient)"
-            />
-            <Line 
-              type="monotone" 
-              dataKey="Fused" 
-              stroke="#ef4444" 
-              dot={false}
-              isAnimationActive={false}
-              strokeWidth={2.5}
-              fill="url(#fusedGradient)"
-            />
+              {isVisible("LiDAR") && (
+                <Line 
+                  type="monotone" 
+                  dataKey="LiDAR" 
+                  stroke="#3b82f6" 
+                  dot={false}
+                  isAnimationActive={false}
+                  strokeWidth={2}
+                  fill="url(#lidarGradient)"
+                />
+              )}
+              {isVisible("RADAR") && (
+                <Line 
+                  type="monotone" 
+                  dataKey="RADAR" 
+                  stroke="#10b981" 
+                  dot={false}
+                  isAnimationActive={false}
+                  strokeWidth={2}
+                  fill="url(#radarGradient)"
+                />
+              )}
+              {isVisible("Camera") && (
+                <Line 
+                  type="monotone" 
+                  dataKey="Camera" 
+                  stroke="#f59e0b" 
+                  dot={false}
+                  isAnimationActive={false}
+                  strokeWidth={2}
+                  fill="url(#cameraGradient)"
+                />
+              )}
+              {isVisible("IMU") && (
+                <Line 
+                  type="monotone" 
+                  dataKey="IMU" 
+                  stroke="#a855f7" 
+                  dot={false}
+                  isAnimationActive={false}
+                  strokeWidth={2}
+                  fill="url(#imuGradient)"
+                />
+              )}
+              {isVisible("GPS") && (
+                <Line 
+                  type="monotone" 
+                  dataKey="GPS" 
+                  stroke="#06b6d4" 
+                  dot={false}
+                  isAnimationActive={false}
+                  strokeWidth={2}
+                  fill="url(#gpsGradient)"
+                />
+              )}
+              {isVisible("Fused") && (
+                <Line 
+                  type="monotone" 
+                  dataKey="Fused" 
+                  stroke="#ef4444" 
+                  dot={false}
+                  isAnimationActive={false}
+                  strokeWidth={2.5}
+                  fill="url(#fusedGradient)"
+                />
+              )}
           </LineChart>
         </ResponsiveContainer>
       </div>

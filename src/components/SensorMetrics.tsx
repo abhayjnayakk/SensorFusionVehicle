@@ -13,8 +13,8 @@ export function SensorMetrics({
 }) {
   // Fallback values if props are undefined
   const safeSnrDb = snrDb ?? 24.5;
-  const safeArtifactScore = artifactScore ?? 12.3;
-  const safeDriftScore = driftScore ?? 8.7;
+  const safeArtifactScore = artifactScore ?? 0.12;
+  const safeDriftScore = driftScore ?? 0.087;
   const safeFusionConfidence = fusionConfidence ?? 0.87;
   const getStatus = (value: number, type: 'snr' | 'score' | 'confidence') => {
     if (type === 'snr') return value > 15 ? 'success' : value > 10 ? 'warning' : 'error';
